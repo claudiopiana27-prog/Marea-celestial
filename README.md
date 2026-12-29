@@ -14,6 +14,10 @@ El sitio real corre con Apache + MySQL de XAMPP (no usa `php artisan serve`).
 
 Si Apache no está corriendo, las URL no cargan.
 
+## Publicar en Railway
+
+El `Dockerfile` levanta Apache + PHP y respeta los `.htaccess`. Además del sitio hace falta una base MySQL con `catalogo.sql` importado y las variables `DB_HOST`, `DB_USER`, `DB_PASSWORD` y `DB_NAME` en el servicio. Las imágenes subidas desde el panel necesitan un volumen para no perderse en cada publicación.
+
 ## Estructura del repo
 
 - **Raíz:** aplicación PHP real (`index.php`, `productos.php`, `producto.php`, etc.).

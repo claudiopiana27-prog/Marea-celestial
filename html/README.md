@@ -25,7 +25,7 @@ Los estilos (`assets/`) y las imágenes (`img/`) ya están incluidos.
 ## Antes de publicar
 
 - Cambiá `https://tudominio.com` en `robots.txt` y `sitemap.xml` por tu dominio real.
-- Los datos de transferencia del carrito siguen siendo de ejemplo; editalos en el HTML
-  de cada página (buscar `Banco de la Nación Argentina`).
+- El carrito no muestra datos bancarios; se pasan por WhatsApp. Si querés mostrarlos,
+  editá el bloque `datos-cuenta` en el HTML de cada página.
 - Para regenerar el sitio después de cambiar productos en la base de datos, volvé a
   ejecutar el exportador.

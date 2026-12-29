@@ -280,6 +280,7 @@ ob_start();
             precio: d.precio, precioNum: parseFloat(String(d.precio).replace(/[^0-9]/g, ''))
         };
         window._cantidad = 1;
+        window._maxStock = stock;
         $('#modalLabel').text(d.nombre);
         $('#modalImg').attr('src', d.img);
         $('#modalDesc').text(d.desc);
@@ -295,11 +296,11 @@ ob_start();
             $stock.show().removeClass('no').addClass('ok').text('En stock');
             $btn.prop('disabled', false).html('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Agregar al carrito');
         }
-        new bootstrap.Modal(document.getElementById('modalProducto')).show();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('modalProducto')).show();
     }
 
     $(function () {
-        $('#cantMas').on('click', function () { window._cantidad = (window._cantidad || 1) + 1; $('#cantValor').text(window._cantidad); });
+        $('#cantMas').on('click', function () { window._cantidad = Math.min((window._cantidad || 1) + 1, window._maxStock || 1); $('#cantValor').text(window._cantidad); });
         $('#cantMenos').on('click', function () { if ((window._cantidad || 1) > 1) { window._cantidad--; $('#cantValor').text(window._cantidad); } });
 
         $('#btnAgregar').on('click', function () {

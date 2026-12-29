@@ -148,6 +148,30 @@ function conectar(): PDO
     return $pdo;
 }
 
+/* Interpreta precios escritos a la argentina: "13.990", "$13.990,50" o "13990". */
+function parsear_precio(string $texto): ?float
+{
+    $n = preg_replace("/[^0-9.,]/", "", $texto);
+    if ($n === "") {
+        return null;
+    }
+    $coma = strrpos($n, ",");
+    $punto = strrpos($n, ".");
+    if ($coma !== false && $punto !== false) {
+        if ($coma > $punto) {
+            $n = str_replace(".", "", $n);
+            $n = str_replace(",", ".", $n);
+        } else {
+            $n = str_replace(",", "", $n);
+        }
+    } elseif ($coma !== false) {
+        $n = (strlen($n) - $coma - 1) === 2 ? str_replace(",", ".", $n) : str_replace(",", "", $n);
+    } elseif ($punto !== false) {
+        $n = (strlen($n) - $punto - 1) === 2 ? $n : str_replace(".", "", $n);
+    }
+    return is_numeric($n) ? round((float)$n, 2) : null;
+}
+
 function precio_ar($monto): string
 {
     return "$" . number_format((float)$monto, 0, ",", ".");

@@ -32,9 +32,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $id_categoria = (int)($_POST["id_categoria"] ?? 0);
     $stock = max(0, (int)($_POST["stock"] ?? 0));
     $subir = $_FILES["imagen"] ?? null;
+    $precio = $precio_input;
 
     if ($nombre === "") { $errores[] = "El nombre es obligatorio."; }
-    if ($precio_input === "" || !is_numeric(str_replace(",", ".", $precio_input))) {
+    $precio_numerico = preg_match('/^\$?\s*\d[\d.,]*$/', $precio_input) ? parsear_precio($precio_input) : null;
+    if ($precio_numerico === null) {
         $errores[] = "El precio debe ser un número.";
     }
     if ($id_categoria <= 0) { $errores[] = "Elegí una categoría."; }
@@ -70,7 +72,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 throw new RuntimeException("No se pudo guardar la imagen.");
             }
 
-            $precio_numerico = (float)str_replace(",", ".", $precio_input);
             if ($id > 0) {
                 $stmt = $pdo->prepare("UPDATE productos SET id_categoria=?, producto=?, precio=?, descripcion=?, imagen=?, stock=? WHERE id=?");
                 $stmt->execute([$id_categoria, $nombre, $precio_numerico, $descripcion, $nueva_ruta, $stock, $id]);
