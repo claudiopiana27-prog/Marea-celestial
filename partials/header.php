@@ -42,6 +42,7 @@ if ($mc_ver === "0") { $mc_ver = "1"; }
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <?php if (!empty($mc_base)): ?><base href="<?= htmlspecialchars($mc_base) ?>"><?php endif; ?>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($mc_titulo) ?></title>

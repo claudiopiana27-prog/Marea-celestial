@@ -249,6 +249,7 @@ ob_start();
         const qty = Math.max(1, Math.min(cant, MAX_STOCK));
         if (window.mcAgregarAlCarrito) {
             mcAgregarAlCarrito({ id: PROD_ID, nombre: PROD_NOMBRE, precio: PROD_PRECIO, imagen: PROD_IMG, cantidad: qty });
+            mcToast('"' + PROD_NOMBRE + '" agregado al carrito');
         }
     });
 

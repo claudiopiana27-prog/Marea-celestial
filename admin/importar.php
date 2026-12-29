@@ -8,8 +8,8 @@ $dir_respaldos = __DIR__ . "/_backups";
 
 function normalizar_texto(string $texto): string
 {
-    $texto = strtolower(trim($texto));
-    $texto = preg_replace("/[^a-z0-9]+/u", " ", $texto);
+    $texto = mb_strtolower(trim($texto), "UTF-8");
+    $texto = preg_replace('/[^\p{L}\p{N}]+/u', " ", $texto);
     return trim((string)$texto);
 }
 
@@ -19,29 +19,6 @@ function extraer_sku(string $texto): string
         return strtoupper($m[1]) . "-" . $m[2];
     }
     return "";
-}
-
-function parsear_precio(string $texto): ?float
-{
-    $n = preg_replace("/[^0-9.,]/", "", $texto);
-    if ($n === "") {
-        return null;
-    }
-    $coma = strrpos($n, ",");
-    $punto = strrpos($n, ".");
-    if ($coma !== false && $punto !== false) {
-        if ($coma > $punto) {
-            $n = str_replace(".", "", $n);
-            $n = str_replace(",", ".", $n);
-        } else {
-            $n = str_replace(",", "", $n);
-        }
-    } elseif ($coma !== false) {
-        $n = (strlen($n) - $coma - 1) === 2 ? str_replace(",", ".", $n) : str_replace(",", "", $n);
-    } elseif ($punto !== false) {
-        $n = (strlen($n) - $punto - 1) === 2 ? $n : str_replace(".", "", $n);
-    }
-    return is_numeric($n) ? round((float)$n, 2) : null;
 }
 
 function parsear_stock(string $texto): ?int
@@ -373,6 +350,16 @@ function aplicar_plan(PDO $pdo, array $plan, array $categorias, string $raiz): a
         if ($fila["accion"] === "sin_cambios") {
             $resumen["sin_cambios"]++;
             continue;
+        }
+
+        /* Otra fila de este mismo listado puede haber creado ya la categoría. */
+        if ($id_categoria === null && $fila["categoria_nueva"] !== null) {
+            foreach ($categorias as $c) {
+                if (normalizar_texto($c["categoria"]) === normalizar_texto($fila["categoria_nueva"])) {
+                    $id_categoria = (int)$c["id"];
+                    break;
+                }
+            }
         }
 
         if ($id_categoria === null && $fila["categoria_nueva"] !== null) {

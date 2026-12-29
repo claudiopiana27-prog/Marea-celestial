@@ -110,14 +110,13 @@ $mpAliasREAL  = false;
                 <!-- Datos de transferencia (ocultos por defecto) -->
                 <div class="w-100 mb-3" id="panelTransferencia" style="display:none">
                     <div class="datos-cuenta">
+                        <?php if ($mpAliasREAL): ?>
                         <p class="mb-2"><strong>Banco:</strong> <?= htmlspecialchars($mpBanco) ?></p>
                         <p class="mb-2"><strong>Titular:</strong> <?= htmlspecialchars($mpTitular) ?></p>
                         <p class="mb-0"><strong>Alias:</strong> <span class="datos-cuenta__alias"><?= htmlspecialchars($mpAlias) ?></span></p>
                         <p class="mb-0 mt-2"><strong>CBU:</strong> <span style="font-family:monospace;font-size:var(--text-xs)"><?= htmlspecialchars($mpCBU) ?></span></p>
-                        <?php if (!$mpAliasREAL): ?>
-                        <p class="mb-0 mt-2" style="color:#b91c1c;font-size:var(--text-xs)">
-                            <strong>Aviso:</strong> estos son datos de ejemplo. Hay que reemplazarlos por los reales antes de recibir pedidos.
-                        </p>
+                        <?php else: ?>
+                        <p class="mb-0">Te pasamos los datos para transferir por WhatsApp al confirmar el pedido.</p>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -140,7 +139,7 @@ $mpAliasREAL  = false;
 </div>
 
 <!-- Toast -->
-<div class="toast" id="toastAdd" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140%);z-index:2100;transition:transform 300ms cubic-bezier(0.16,1,0.3,1),opacity 300ms;opacity:0;background:var(--color-primary);color:var(--color-white);border:1px solid var(--color-accent);border-radius:var(--radius-full);padding:12px 22px">
+<div class="toast show" id="toastAdd" role="status" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140%);z-index:2100;transition:transform 300ms cubic-bezier(0.16,1,0.3,1),opacity 300ms;opacity:0;pointer-events:none;background:var(--color-primary);color:var(--color-white);border:1px solid var(--color-accent);border-radius:var(--radius-full);padding:12px 22px">
     <span id="toastMsg">Agregado al carrito</span>
 </div>
 
@@ -333,8 +332,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     mcActualizarCarrito();
                     var modal = bootstrap.Modal.getInstance(document.getElementById('modalCarrito'));
                     if (modal) modal.hide();
-                    if (r.link_whatsapp) window.open(r.link_whatsapp, '_blank', 'noopener');
                     mcToast('¡Pedido #' + r.id_pedido + ' confirmado!');
+                    /* En la misma pestaña: una ventana abierta después del fetch la bloquea el navegador. */
+                    if (r.link_whatsapp) window.location.href = r.link_whatsapp;
                 } else {
                     fallo(r.error || 'Error al enviar el pedido.');
                 }

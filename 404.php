@@ -9,6 +9,7 @@ $mc_canonical = "";
 $mc_og_url = "";
 $mc_head_extra = '<meta name="robots" content="noindex, follow">';
 
+$mc_base = url_base() . "/";
 require_once __DIR__ . "/partials/header.php";
 ?>
 <main class="container py-5">

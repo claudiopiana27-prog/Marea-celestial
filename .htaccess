@@ -14,7 +14,7 @@ Options -Indexes
 </FilesMatch>
 
 # ---------- Bloquear archivos de configuración y dependencias ----------
-<FilesMatch "^(composer\.(json|lock)|config\.php)$">
+<FilesMatch "^(composer\.(json|lock)|config\.php|Dockerfile)$">
     Require all denied
 </FilesMatch>
 
@@ -36,8 +36,10 @@ RewriteRule ^robots\.txt$ robots.php [L]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
 # ---------- Página 404 ----------
-# Ajustar esta ruta si el sitio se publica en la raíz del dominio.
-ErrorDocument 404 /Marea_celestial/404.php
+# Ruta relativa: funciona en la raíz del dominio y en una subcarpeta.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [L]
 
 # ---------- Compresión ----------
 <IfModule mod_deflate.c>
