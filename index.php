@@ -165,7 +165,7 @@ require_once "partials/header.php";
                                 <?php if (!empty($p["descripcion"])): ?>
                                 <p class="card-producto__desc"><?= htmlspecialchars($p["descripcion"]) ?></p>
                                 <?php endif; ?>
-                                <p class="card-producto__precio"><?= precio_ar($p["precio"]) ?></p>
+                                <p class="card-producto__precio"><?= precio_tienda($p["precio"]) ?></p>
                                 <a href="producto.php?id=<?= (int)$p["id"] ?>" class="btn btn-outline btn-sm w-100">Ver producto</a>
                             </div>
                         </article>

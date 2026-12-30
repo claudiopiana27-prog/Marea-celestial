@@ -21,7 +21,8 @@ if (!$producto) {
     exit;
 }
 
-$precio = "$" . number_format((float)$producto["precio"], 0, ",", ".");
+$precio = precio_tienda($producto["precio"]);
+$con_precio = (float)$producto["precio"] > 0;
 $hay_stock = (int)$producto["stock"] > 0;
 $imagen_full = imagen_producto($producto["imagen"] ?? "");
 
@@ -140,7 +141,7 @@ require_once "partials/header.php";
                     <span class="text-sm">Material ecocuero premium, importado</span>
                 </div>
                 <div class="d-flex flex-wrap gap-3 mt-4">
-                    <button type="button" class="btn btn-gold btn-lg" id="btnAgregarCarrito" <?= $hay_stock ? '' : 'disabled' ?> data-id="<?= (int)$producto['id'] ?>" data-nombre="<?= htmlspecialchars($producto['producto'], ENT_QUOTES) ?>" data-precio="<?= htmlspecialchars($precio) ?>" data-img="<?= htmlspecialchars($imagen_full) ?>">
+                    <button type="button" class="btn btn-gold btn-lg" id="btnAgregarCarrito" <?= $hay_stock && $con_precio ? '' : 'disabled' ?><?= $con_precio ? '' : ' style="display:none"' ?> data-id="<?= (int)$producto['id'] ?>" data-nombre="<?= htmlspecialchars($producto['producto'], ENT_QUOTES) ?>" data-precio="<?= htmlspecialchars($precio) ?>" data-img="<?= htmlspecialchars($imagen_full) ?>">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                         Agregar al carrito
                     </button>
@@ -186,7 +187,7 @@ require_once "partials/header.php";
             </div>
             <div class="row g-3">
                 <?php foreach ($relacionados as $rel):
-                    $precio_rel = "$" . number_format((float)$rel["precio"], 0, ",", ".");
+                    $precio_rel = precio_tienda($rel["precio"]);
                 ?>
                     <div class="col-6 col-md-3">
                         <a href="producto.php?id=<?= (int)$rel['id'] ?>" class="text-decoration-none">

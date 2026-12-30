@@ -182,7 +182,7 @@ require_once "partials/header.php";
         $conteo_cat = [];
         foreach ($productos as $pf) $conteo_cat[(int)$pf["id_categoria"]] = ($conteo_cat[(int)$pf["id_categoria"]] ?? 0) + 1;
         foreach ($productos as $fila):
-            $precio = "$" . number_format((float)$fila["precio"], 0, ",", ".");
+            $precio = precio_tienda($fila["precio"]);
             if ($id_categoria === 0 && $grupo_actual !== $fila["id_categoria"]):
                 $grupo_actual = $fila["id_categoria"];
         ?>
@@ -277,7 +277,7 @@ ob_start();
         const stock = parseInt(d.stock || 0, 10);
         window._prodActual = {
             id: d.id, nombre: d.nombre, desc: d.desc, imagen: d.img,
-            precio: d.precio, precioNum: parseFloat(String(d.precio).replace(/[^0-9]/g, ''))
+            precio: d.precio, precioNum: parseFloat(String(d.precio).replace(/[^0-9]/g, '')) || 0
         };
         window._cantidad = 1;
         window._maxStock = stock;
@@ -292,6 +292,9 @@ ob_start();
         if (stock <= 0) {
             $stock.show().removeClass('ok').addClass('no').text('Agotado');
             $btn.prop('disabled', true).text('Producto agotado');
+        } else if (!window._prodActual.precioNum) {
+            $stock.show().removeClass('no').addClass('ok').text('En stock');
+            $btn.prop('disabled', true).text('Consultá el precio');
         } else {
             $stock.show().removeClass('no').addClass('ok').text('En stock');
             $btn.prop('disabled', false).html('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Agregar al carrito');
