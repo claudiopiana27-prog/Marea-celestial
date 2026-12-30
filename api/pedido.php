@@ -115,6 +115,11 @@ try {
             continue;
         }
 
+        if ((float)$prod["precio"] <= 0) {
+            $sin_stock[] = $prod["producto"] . " (consultá el precio por WhatsApp)";
+            continue;
+        }
+
         $subtotal = (float)$prod["precio"] * $cantidad;
         $total += $subtotal;
 

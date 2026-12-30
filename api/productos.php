@@ -31,7 +31,7 @@ try {
 
     foreach ($productos as &$p) {
         $p["precio"] = (float)$p["precio"];
-        $p["precio_formateado"] = precio_ar($p["precio"]);
+        $p["precio_formateado"] = precio_tienda($p["precio"]);
     }
     unset($p);
 

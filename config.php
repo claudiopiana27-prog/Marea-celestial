@@ -172,6 +172,12 @@ function parsear_precio(string $texto): ?float
     return is_numeric($n) ? round((float)$n, 2) : null;
 }
 
+/* Precio que ve el cliente: 0 significa que todavía no se cargó. */
+function precio_tienda($monto): string
+{
+    return (float)$monto > 0 ? precio_ar($monto) : "Consultar precio";
+}
+
 function precio_ar($monto): string
 {
     return "$" . number_format((float)$monto, 0, ",", ".");

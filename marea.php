@@ -196,7 +196,7 @@ require_once "partials/header.php";
                     <li><span class="mr-lista__icon">👜</span> PRÁCTICA Y VERSÁTIL</li>
                 </ul>
                 <p class="mr-cita">"Llevá contigo tu propia marea"</p>
-                <a href="producto.php?id=<?= (int)$destacado["id"] ?>" class="mr-btn-gold">VER PRODUCTO — <?= precio_ar($destacado["precio"]) ?></a>
+                <a href="producto.php?id=<?= (int)$destacado["id"] ?>" class="mr-btn-gold">VER PRODUCTO — <?= precio_tienda($destacado["precio"]) ?></a>
             </div>
         </div>
     </section>
@@ -229,7 +229,7 @@ require_once "partials/header.php";
                     <p class="mr-card__desc"><?= htmlspecialchars($p["descripcion"]) ?></p>
                 <?php endif; ?>
                 <div class="mr-card__pie">
-                    <span class="mr-card__precio"><?= precio_ar($p["precio"]) ?></span>
+                    <span class="mr-card__precio"><?= precio_tienda($p["precio"]) ?></span>
                     <a href="https://wa.me/<?= $wa ?>?text=<?= $textoWa ?>" target="_blank" rel="noopener" class="mr-card__cta">Consultar</a>
                 </div>
             </article>
