@@ -8,6 +8,7 @@ require __DIR__ . "/../config.php";
 $lotes = [
     "productos-nuevos.json",
     "productos-2027-01-02.json",
+    "productos-2027-01-02-2.json",
 ];
 
 try {
