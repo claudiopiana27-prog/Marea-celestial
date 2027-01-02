@@ -278,6 +278,13 @@ function mc_quitar_productos_retirados(): void
     $retirados = [
         ["%mc-36-a-01-tote-bag-28-x-26-cm%", "A-01 Tote Bag 28 x 26 cm"],
         ["%mc-27-a-001-cartera-c-pa-uelo%", "A-001 Cartera c/ Pañuelo"],
+        ["%mc-28-a-003-cartera-ma-z-doble-cierre%", "A-003 Cartera Maíz Doble Cierre"],
+        ["%mc-29-a-004-cartera-blanca%", "A-004 Cartera Blanca"],
+        ["%mc-31-a-016-cartera-casual-importada%", "A-016 Cartera Casual Importada"],
+        ["%mc-32-a-009-cartera-casual%", "A-009 Cartera Casual"],
+        ["%mc-33-a-010-cartera-casual%", "A-010 Cartera Casual"],
+        ["%mc-34-a-013-cartera-cl-sica%", "A-013 Cartera Clásica"],
+        ["%mc-35-a-014-cartera-cl-sica%", "A-014 Cartera Clásica"],
     ];
     try {
         $pdo = conectar();

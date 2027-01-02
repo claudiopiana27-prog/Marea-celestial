@@ -627,7 +627,7 @@ foreach ($plan as $f) {
 }
 $hay_cambios = ($resumen_calc["crear"] + $resumen_calc["actualizar"]) > 0;
 
-$ejemplo = "A-004 Cartera Blanca - \$13.999 - agotado";
+$ejemplo = "A-006 Cartera Casual - \$13.990 - agotado";
 
 $titulo = "Importar productos";
 require_once "_header.php";
@@ -658,7 +658,7 @@ unset($_SESSION["flash"]);
                             Solo el c&oacute;digo es obligatorio: los campos que dejes vac&iacute;os conservan el valor actual.
                         </div>
                         <div class="form-text">
-                            <strong>Formato libre</strong>: <code>A-004 Cartera Blanca $13.999 agotado</code>. Tambien acepta <code>agotado</code> en vez de stock, y <code>desc:</code> para la descripci&oacute;n.
+                            <strong>Formato libre</strong>: <code>A-006 Cartera Casual $13.990 agotado</code>. Tambien acepta <code>agotado</code> en vez de stock, y <code>desc:</code> para la descripci&oacute;n.
                         </div>
                         <div class="form-text">
                             Precios: se aceptan <code>13990</code>, <code>$13.990</code> y <code>$13.990,50</code>. La imagen se busca en <code>img/catalogo</code>, <code>img/fuentes</code> o por el c&oacute;digo dentro del nombre del archivo.
