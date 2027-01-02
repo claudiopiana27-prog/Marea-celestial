@@ -267,20 +267,26 @@ function csrf_requerir(): void
     }
 }
 
-/* Retiro del catálogo: elimina de forma idempotente el producto A-01 Tote Bag y su imagen. */
-function mc_quitar_tote_bag(): void
+/* Retiros del catálogo: elimina de forma idempotente los productos dados de baja junto con su imagen. */
+function mc_quitar_productos_retirados(): void
 {
     static $hecho = false;
     if ($hecho) {
         return;
     }
     $hecho = true;
+    $retirados = [
+        ["%mc-36-a-01-tote-bag-28-x-26-cm%", "A-01 Tote Bag 28 x 26 cm"],
+        ["%mc-27-a-001-cartera-c-pa-uelo%", "A-001 Cartera c/ Pañuelo"],
+    ];
     try {
         $pdo = conectar();
         $stmt = $pdo->prepare("DELETE FROM productos WHERE imagen LIKE ? OR producto = ?");
-        $stmt->execute(["%mc-36-a-01-tote-bag-28-x-26-cm%", "A-01 Tote Bag 28 x 26 cm"]);
+        foreach ($retirados as [$patronImagen, $nombre]) {
+            $stmt->execute([$patronImagen, $nombre]);
+        }
     } catch (Throwable $e) {
-        error_log("No se pudo quitar el producto A-01 Tote Bag: " . $e->getMessage());
+        error_log("No se pudieron quitar los productos retirados: " . $e->getMessage());
     }
 }
-mc_quitar_tote_bag();
+mc_quitar_productos_retirados();
