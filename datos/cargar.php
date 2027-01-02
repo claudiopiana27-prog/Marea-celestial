@@ -33,3 +33,23 @@ try {
     if (isset($pdo) && $pdo->inTransaction()) { $pdo->rollBack(); }
     error_log("No se pudieron cargar los productos nuevos: " . $e->getMessage());
 }
+
+/* Limpieza única: quitar del catálogo el producto A-01 Tote Bag y su imagen. */
+try {
+    $pdo = conectar();
+    $pdo->exec("CREATE TABLE IF NOT EXISTS cargas (nombre VARCHAR(100) PRIMARY KEY)");
+    $pdo->beginTransaction();
+    $marca = $pdo->prepare("INSERT IGNORE INTO cargas (nombre) VALUES (?)");
+    $marca->execute(["quitar-a-01-tote-bag"]);
+    if ($marca->rowCount() > 0) {
+        $borrar = $pdo->prepare("DELETE FROM productos WHERE imagen LIKE ? OR producto = ?");
+        $borrar->execute(["%mc-36-a-01-tote-bag-28-x-26-cm%", "A-01 Tote Bag 28 x 26 cm"]);
+        $pdo->commit();
+        echo "Producto A-01 Tote Bag quitado del catálogo\n";
+    } else {
+        $pdo->rollBack();
+    }
+} catch (Throwable $e) {
+    if (isset($pdo) && $pdo->inTransaction()) { $pdo->rollBack(); }
+    error_log("No se pudo quitar el producto A-01 Tote Bag: " . $e->getMessage());
+}

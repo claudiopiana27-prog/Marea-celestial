@@ -3,7 +3,7 @@
    - Assets: cache-first
    - Nunca cachea /admin/ ni /api/
    - Sin conexion: muestra la ultima copia de la pagina pedida o el inicio */
-const CACHE = 'marea-celestial-v3';
+const CACHE = 'marea-celestial-v4';
 const SCOPE = self.registration.scope;
 const PRECACHE = [
   'index.php',

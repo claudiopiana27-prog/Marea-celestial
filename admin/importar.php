@@ -627,7 +627,7 @@ foreach ($plan as $f) {
 }
 $hay_cambios = ($resumen_calc["crear"] + $resumen_calc["actualizar"]) > 0;
 
-$ejemplo = "A-001 | Cartera c/ Pañuelo | Carteras | 13990 | 5 | Cartera 40 x 20 cm. Importada, con pañuelo. | mc-27-a-001-cartera-c-pa-uelo.jpg\nA-01 Tote Bag 28 x 26 cm - \$13.990 - 3 uds\nA-004 Cartera Blanca - \$13.999 - agotado";
+$ejemplo = "A-001 | Cartera c/ Pañuelo | Carteras | 13990 | 5 | Cartera 40 x 20 cm. Importada, con pañuelo. | mc-27-a-001-cartera-c-pa-uelo.jpg\nA-004 Cartera Blanca - \$13.999 - agotado";
 
 $titulo = "Importar productos";
 require_once "_header.php";
