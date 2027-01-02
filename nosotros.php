@@ -85,39 +85,7 @@ require_once "partials/header.php";
                     <p class="small text-fg-muted mb-0">Pedís en 2 minutos y coordinamos todo por WhatsApp.</p>
                 </div>
             </div>
-        </section>
-
-        <!-- NUESTRA HISTORIA -->
-        <section class="glass-strong rounded-3xl p-5 p-md-6 mb-5" style="border-color:var(--gold-glow)">
-            <div class="row g-4 align-items-center">
-                <div class="col-12 col-lg-5">
-                    <span class="badge badge-turquoise mb-2 d-inline-block">✦ Nuestra historia</span>
-                    <h2 class="display-card mb-3" style="color:var(--fg)">Desde 2021, en Valparaíso</h2>
-                    <p class="text-fg-muted small" style="line-height:1.8">
-                        Marea Celestial nació en 2021 como un pequeño taller de accesorios.
-                        Lo que empezó cosiendo a mano para amigas se transformó en una marca
-                        que hoy llega a todo el país. Creemos que un accesorio no es solo un
-                        objeto: es parte de tu historia.
-                    </p>
-                </div>
-                <div class="col-12 col-lg-7">
-                    <div class="row g-3">
-                        <div class="col-6">
-                            <div class="feature-card text-start">
-                                <h3 class="display-card mb-1" style="color:var(--gold-dark)">Mariana Rojas</h3>
-                                <p class="small text-fg-muted mb-0">Diseñadora. Cuida cada detalle, color y terminación de las piezas.</p>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="feature-card text-start">
-                                <h3 class="display-card mb-1" style="color:var(--gold-dark)">Diego Morales</h3>
-                                <p class="small text-fg-muted mb-0">Director creativo. Piensa cada colección y la experiencia de compra.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+       
 
         <!-- PAGOS Y ENVÍOS -->
         <section class="glass-strong rounded-3xl p-5 p-md-6 mb-5" style="border-color:var(--gold-glow)" id="pagos">
