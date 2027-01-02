@@ -266,3 +266,21 @@ function csrf_requerir(): void
         exit("La sesión expiró. Volvé a cargar la página e intentá de nuevo.");
     }
 }
+
+/* Retiro del catálogo: elimina de forma idempotente el producto A-01 Tote Bag y su imagen. */
+function mc_quitar_tote_bag(): void
+{
+    static $hecho = false;
+    if ($hecho) {
+        return;
+    }
+    $hecho = true;
+    try {
+        $pdo = conectar();
+        $stmt = $pdo->prepare("DELETE FROM productos WHERE imagen LIKE ? OR producto = ?");
+        $stmt->execute(["%mc-36-a-01-tote-bag-28-x-26-cm%", "A-01 Tote Bag 28 x 26 cm"]);
+    } catch (Throwable $e) {
+        error_log("No se pudo quitar el producto A-01 Tote Bag: " . $e->getMessage());
+    }
+}
+mc_quitar_tote_bag();
